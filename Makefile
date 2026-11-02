@@ -39,14 +39,17 @@ setup: ## Setup development environment.
         -e ./cylc-rose[all] \
         -e ./rose[all] \
         -e ./doc[all]
-	(cd ui \
-	    && ${CONDA_EXE} run -n "${CONDA_ENV}" yarn install \
-	    && ${CONDA_EXE} run -n "${CONDA_ENV}" yarn run build)
+	make build-ui
 	@echo "Run '${CONDA_EXE} activate ${CONDA_ENV}' to use conda environment."
 
 update:  ## Switch to and update the master branch of each repository.
 	./update-master.sh
 
+ui:  ## Built the UI dist files.
+	(cd ui \
+	    && ${CONDA_EXE} run -n "${CONDA_ENV}" yarn install \
+	    && ${CONDA_EXE} run -n "${CONDA_ENV}" yarn build --minify false)
+
 # Mark targets as 'phony' to indicate they don't actually produce a file with
 # the same name as their target. Basically for actions rather than files.
-.PHONY: help clone setup update-master
+.PHONY: help clone setup update ui
