@@ -1,0 +1,18 @@
+name: cylc-dev
+channels:
+  - conda-forge
+  # - conda-forge/label/python_rc    # Test pre-release python.
+dependencies:
+  - python
+  - pip
+  - configurable-http-proxy
+  - graphviz
+  - nodejs
+  - yarn
+  - shellcheck
+  - pygraphviz
+  - pygobject
+  - gtk3
+  - h5py  # Needed for https://github.com/cylc/cylc-flow/issues/7549
+variables:
+  CYLC_ENV_NAME: cylc-dev

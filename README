@@ -1,0 +1,22 @@
+Cylc development tools
+======================
+
+This repo contains a few tools to aid with cylc development
+across the many repositories used.
+
+You will need the following software installed ahead of time:
+
+* Bash + coreutils
+* Make
+* Git
+* Either Conda or micromamba
+
+The `gh` command line is also helpful.
+
+To get setup, first fork all the repositories under your GitHub user,
+then run the following commands:
+
+	make clone fork=<your-github-username>
+	make setup
+
+Happy hacking!
