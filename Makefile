@@ -6,7 +6,7 @@
 # the target/prerequisites with ##.
 
 # Use micromamba if available, else fall back to conda.
-CONDA_EXE := $(command -v micromamba || echo "conda")
+CONDA_EXE := $(shell command -v micromamba || echo "conda")
 CONDA_ENV := cylc-dev
 
 help: ## Display this help message.
