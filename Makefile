@@ -33,7 +33,7 @@ clone: ## Create fresh clones of the needed repositories.
 
 setup: ## Setup development environment.
 	${CONDA_EXE} env create -n "${CONDA_ENV}" --file ./cylc-dev.yml --yes
-	${CONDA_EXE} run -n "${CONDA_ENV}" pip install \
+	${CONDA_EXE} run -n "${CONDA_ENV}" --no-capture-output pip install \
 	    -e ./flow[all] \
         -e ./uiserver[all] \
         -e ./cylc-rose[all] \
@@ -47,8 +47,8 @@ update:  ## Switch to and update the master branch of each repository.
 
 ui:  ## Built the UI dist files.
 	cd ui \
-	    && ${CONDA_EXE} run -n "${CONDA_ENV}" yarn install \
-	    && ${CONDA_EXE} run -n "${CONDA_ENV}" yarn build --minify false
+	    && ${CONDA_EXE} run -n "${CONDA_ENV}" --no-capture-output yarn install \
+	    && ${CONDA_EXE} run -n "${CONDA_ENV}" --no-capture-output yarn build --minify false
 
 # Mark targets as 'phony' to indicate they don't actually produce a file with
 # the same name as their target. Basically for actions rather than files.
